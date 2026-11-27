@@ -1,10 +1,10 @@
 ---
-title: "LLM 简历模板"
-description: "专业的 LaTeX 简历模板，专为大模型与 Agent 算法工程师设计"
+title: "LLM-Resume-Template"
+description: "专为大模型与 Agent 算法 / 开发工程师打造的 LaTeX 简历模板，结构克制、突出系统指标与工程取舍"
 icon: "📄"
-stars: "73"
-forks: "37"
-tags: ["LaTeX", "简历", "LLM"]
+stars: "509"
+forks: "273"
+tags: ["LaTeX", "Agent 求职", "简历模板"]
 link: "https://github.com/adongwanai/LLM-Resume-Template"
-order: 2
+order: 3
 ---

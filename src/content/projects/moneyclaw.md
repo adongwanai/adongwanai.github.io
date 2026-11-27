@@ -6,5 +6,5 @@ stars: "0"
 forks: "0"
 tags: ["Indie Hacker", "AI Agent", "Monetization"]
 link: "https://moneyclaw.me/"
-order: 2
+order: 10
 ---

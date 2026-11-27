@@ -3,65 +3,86 @@ import Layout from '../layouts/Layout.astro';
 
 const skillCategories = [
   {
-    category: "AI Coding (AI编程增强)",
-    icon: "🤖",
-    description: "让你的 AI 编程助手更加强大，提升代码生成质量。",
+    category: "每日情报与学术科研",
+    icon: "📡",
+    description: "我自己每天早起刷行业动态、啃最新论文和投顶会前改稿去 AI 味用的三套流程。",
     skills: [
       {
-        name: "Code Reviewer",
-        type: "Claude Skill",
-        description: "基于 Google Engineering Practices 的自动化代码审查预设。",
-        command: "claude skill add code-reviewer",
-        icon: "👀"
+        name: "adong-ai-daily",
+        type: "Zero-Key Skill",
+        description: "免登录直连 19 路一手与中文 AI 信源，并查集跨源去重，生成交互式 HTML 账本与社群早报。",
+        command: "npx skills add adongwanai/adong-skills --skill adong-ai-daily -g",
+        icon: "📰"
       },
       {
-        name: "Tech Writer",
-        type: "Persona",
-        description: "专注于将代码逻辑转换为通俗易懂的技术文档和博客文章。",
-        command: "mode switch writer",
-        icon: "✍️"
+        name: "adong-daily-paper",
+        type: "Research Ledger",
+        description: "抓取 Hugging Face 每日论文，去套话拆解痛点、方法与定量结果，同步构建静态检索站。",
+        command: "npx skills add adongwanai/adong-skills --skill adong-daily-paper -g",
+        icon: "📑"
+      },
+      {
+        name: "vibe-paper-deai",
+        type: "Paper Audit",
+        description: "顶会 Area Chair 视角审稿挑刺，在不改实验事实前提下清除论文里的 LLM 套话痕迹。",
+        command: "npx skills add adongwanai/adong-skills --skill vibe-paper-deai -g",
+        icon: "🔬"
       }
     ]
   },
   {
-    category: "Workflow (工作流扩展)",
-    icon: "⚡️",
-    description: "连接外部服务与数据，自动化繁杂的工作流。",
-    skills: [
-      {
-        name: "Web Search MCP",
-        type: "MCP Server",
-        description: "赋予 Agent 实时联网搜索能力，支持 Google/Bing 聚合搜索。",
-        command: "npx @adong/mcp-search-server",
-        icon: "🌐"
-      },
-      {
-        name: "PostgreSQL Connector",
-        type: "MCP Server",
-        description: "安全的数据库只读连接器，支持自然语言查询 schema 和数据。",
-        command: "npx @adong/mcp-postgres",
-        icon: "🐘"
-      }
-    ]
-  },
-  {
-    category: "Utilities (基础实用工具)",
+    category: "Agent 求职、认知与技能封装",
     icon: "🛠️",
-    description: "开发日常中反复使用的小工具与命令集合。",
+    description: "覆盖校招/社招简历审计与模拟面试、第一性原理架构取舍、开源仓库一键转 Skill。",
     skills: [
       {
-        name: "PR Generator",
-        type: "Workflow",
-        description: "一键生成符合 Conventional Commits 规范的 PR 描述和变更日志。",
-        command: "agent run pr-gen",
+        name: "agent-career-kit",
+        type: "Career System",
+        description: "面向 Agent 开发与算法双方向：事实库隔离、定向 LaTeX 简历、45 分钟追问模拟面试与作品集生成。",
+        command: "npx skills add adongwanai/adong-skills --skill agent-career-kit -g",
+        icon: "💼"
+      },
+      {
+        name: "andrej-karpathy-perspective",
+        type: "Mental Model",
+        description: "基于 Karpathy 历年一手演讲与访谈原话，评审 Agent Loop 交互边界与规划学习路径。",
+        command: "npx skills add adongwanai/adong-skills --skill andrej-karpathy-perspective -g",
+        icon: "🧠"
+      },
+      {
+        name: "github-to-skill",
+        type: "Skill Builder",
+        description: "评估优质 GitHub 仓库结构，自动生成目录自包含的标准 SKILL.md 与脚本骨架。",
+        command: "npx skills add adongwanai/adong-skills --skill github-to-skill -g",
+        icon: "📦"
+      }
+    ]
+  },
+  {
+    category: "多平台技术内容写作",
+    icon: "✍️",
+    description: "先聊亲手跑过什么、数字是多少，按掉公关废话——覆盖公众号、小红书与 X。",
+    skills: [
+      {
+        name: "adong-wechat-writer",
+        type: "Writing Skill",
+        description: "一线工程师语感撰写微信公众号深度技术长文（选题质检 → 成稿 → 去套话）。",
+        command: "npx skills add adongwanai/adong-skills --skill adong-wechat-writer -g",
         icon: "📝"
       },
       {
-        name: "Image Optimizr",
-        type: "Tool",
-        description: "自动压缩和格式转换项目中的图片资源，支持 WebP/AVIF。",
-        command: "npx img-opt-cli",
-        icon: "🖼️"
+        name: "adong-xhs-writer",
+        type: "Writing Skill",
+        description: "产出小红书 300–800 字高密度技术图文文案与 6–9 页卡片分镜排版建议。",
+        command: "npx skills add adongwanai/adong-skills --skill adong-xhs-writer -g",
+        icon: "📕"
+      },
+      {
+        name: "adong-x-writer",
+        type: "Writing Skill",
+        description: "提炼核心技术判断，生成高信息密度单推或结构化 X / Twitter Thread。",
+        command: "npx skills add adongwanai/adong-skills --skill adong-x-writer -g",
+        icon: "🐦"
       }
     ]
   }
@@ -75,9 +96,9 @@ const skillCategories = [
         <span>✨</span>
         <span>Capabilities Expansion</span>
       </div>
-      <h1 class="text-4xl md:text-5xl font-bold mb-6 text-gray-900 dark:text-white">Agent Skills Library</h1>
-      <p class="text-gray-500 dark:text-gray-400 max-w-2xl mx-auto text-lg leading-relaxed">
-        这是我的 AI 工具与技能清单。通过合理的场景分类，我将常用的 MCP 服务器、Claude Skills 和工作流脚本整理在此，方便日常调用与查阅。
+      <h1 class="text-4xl md:text-5xl font-bold mb-6 text-gray-900 dark:text-white">adong-skills · 实战 Agent Skills 库</h1>
+      <p class="text-gray-500 dark:text-gray-400 max-w-2xl mx-auto text-lg leading-relaxed mb-6">
+        这里整理了我每天在 Claude Code、Codex 和 Antigravity 里实际在跑的 9 个自包含 Skills。点下方命令即可按需安装，完整源码开源在 <a href="https://github.com/adongwanai/adong-skills" target="_blank" class="text-accent underline">github.com/adongwanai/adong-skills</a>。
       </p>
     </div>
 

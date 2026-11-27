@@ -6,7 +6,7 @@ stars: "3"
 forks: "0"
 tags: ["VibeCoding", "AI Native", "Claude Code", "Tri-AI"]
 link: "https://github.com/adongwanai/agent-ready-template"
-order: 3
+order: 9
 ---
 
 ## VibeCoding 资源中心
