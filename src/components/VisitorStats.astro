@@ -1,111 +1,54 @@
 ---
-/**
- * Visitor Statistics - Real Counter + Map
- *
- * Shows: Real-time visitor count + Location map
- * Using HitWebCounter for real visitor data
- */
-
 const CLUSTR_MAPS_KEY = "NiPLw9UeKqKiyAOgzHHVc4iD0x55ATCD65234WLG5IQ";
 ---
 
-<div class="visitor-widget">
-  <!-- Visitor Count -->
-  <div class="visitor-count">
-    <a
-      href="https://www.hitwebcounter.com/"
-      target="_blank"
-      class="counter-link"
-    >
-      <img
-        src="https://hitwebcounter.com/counter/counter.php?page=21479048&style=0006&nbdigits=5&type=page&initCount=1000"
-        title="Free Tools"
-        alt="Free Tools"
-        class="counter-img"
-      />
-    </a>
+<div class="max-w-[1140px] mx-auto px-5">
+  <div class="bg-white dark:bg-nightCard border border-slate-200 dark:border-nightLine rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="space-y-2 text-center md:text-left">
+      <div class="text-xs font-mono font-bold text-blue-700 dark:text-blue-400 uppercase tracking-wider">
+        GLOBAL VISITORS · 实时全球访客统计
+      </div>
+      <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">
+        来自世界各地的开发者与研究者访问足迹
+      </h3>
+      <p class="text-sm text-slate-600 dark:text-slate-400">
+        实时统计站点累计浏览人次与全球地域分布
+      </p>
+      <div class="pt-2 flex items-center justify-center md:justify-start gap-3">
+        <a
+          href="https://www.hitwebcounter.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block hover:opacity-85 transition-opacity"
+        >
+        <img
+          src="https://hitwebcounter.com/counter/counter.php?page=21479048&style=0006&nbdigits=5&type=page&initCount=1000"
+          title="Realtime Visitor Counter"
+          alt="Realtime Visitor Counter"
+          class="h-8 w-auto rounded"
+          loading="lazy"
+          onerror="this.style.display='none'"
+        />
+      </a>
+      <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Pageviews</span>
+    </div>
   </div>
-  <div class="visitor-label">visitors from around the world</div>
 
-  <!-- Map -->
-  <div class="visitor-map">
+  <div class="clustrmaps-box w-full max-w-[440px] rounded-xl overflow-hidden border border-slate-200 dark:border-nightLine bg-slate-900">
     <a
       href="https://clustrmaps.com/site/1c9b3"
       target="_blank"
       rel="noopener noreferrer"
-      title="View visitor map"
+      title="查看全球访客分布大图"
     >
       <img
-        src={`//www.clustrmaps.com/map_v2.png?d=${CLUSTR_MAPS_KEY}&cl=ffffff&w=a&t=tt`}
-        alt="Visitor locations"
-        class="map-image"
+        src={`https://www.clustrmaps.com/map_v2.png?d=${CLUSTR_MAPS_KEY}&cl=ffffff&w=a&t=tt`}
+        alt="Global Visitor Locations Map"
+        class="block w-full h-auto"
+        loading="lazy"
+        onerror="this.closest('.clustrmaps-box').style.display='none'"
       />
     </a>
   </div>
+  </div>
 </div>
-
-<style>
-  .visitor-widget {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.5rem;
-    padding: 2.5rem 1.5rem;
-    margin-top: 2rem;
-    border-top: 1px solid rgb(229 231 235);
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  :global(.dark) .visitor-widget {
-    border-top-color: rgba(255, 255, 255, 0.1);
-  }
-
-  .visitor-count {
-    display: flex;
-    align-items: center;
-  }
-
-  .counter-link {
-    display: block;
-    transition: opacity 0.2s ease;
-  }
-
-  .counter-link:hover {
-    opacity: 0.85;
-  }
-
-  .counter-img {
-    height: 2rem;
-    width: auto;
-  }
-
-  .visitor-label {
-    font-size: 0.875rem;
-    color: rgb(107 114 128);
-    text-align: center;
-  }
-
-  :global(.dark) .visitor-label {
-    color: rgb(156 163 175);
-  }
-
-  .visitor-map {
-    width: 100%;
-    border-radius: 0.75rem;
-    overflow: hidden;
-    box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.1);
-  }
-
-  :global(.dark) .visitor-map {
-    box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.3);
-  }
-
-  .map-image {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 0.75rem;
-  }
-</style>

@@ -1,512 +1,173 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Terminal from '../components/Terminal.astro';
+import VisitorStats from '../components/VisitorStats.astro';
+import { getCollection } from 'astro:content';
 
-interface RepoEntry {
-  name: string;
-  repo?: string;
-  category: string;
-  desc: string;
-  url: string;
-  fallbackStat: string;
-}
+import Hero from '../components/sections/Hero.astro';
+import OperatingSystem from '../components/sections/OperatingSystem.astro';
+import Projects from '../components/sections/Projects.astro';
+import LatestArticles from '../components/sections/LatestArticles.astro';
+import About from '../components/sections/About.astro';
+import Cooperation from '../components/sections/Cooperation.astro';
 
-const repoEntries: RepoEntry[] = [
-  {
-    name: "AgentGuide",
-    repo: "adongwanai/AgentGuide",
-    category: "HANDBOOK",
-    desc: "AI Agent 工程、原理与求职开源主库：覆盖 Harness、上下文工程、高级 RAG、Agentic RL 与 12,960 道面经题库。",
-    url: "https://github.com/adongwanai/AgentGuide",
-    fallbackStat: "★ 12.3k"
-  },
-  {
-    name: "learn-workbuddy",
-    repo: "adongwanai/learn-workbuddy",
-    category: "RUNTIME",
-    desc: "24 章 Python 实战教程：从 0 复刻桌面级 Agent Harness（Agent Loop、工具契约、分层记忆、Sidecar 与沙盒审计）。",
-    url: "https://github.com/adongwanai/learn-workbuddy",
-    fallbackStat: "★ 561"
-  },
-  {
-    name: "LLM-Resume-Template",
-    repo: "adongwanai/LLM-Resume-Template",
-    category: "LATEX",
-    desc: "面向大模型与 Agent 算法 / 开发工程师的单页 LaTeX 简历模板，强调基线、实验指标与系统取舍。",
-    url: "https://github.com/adongwanai/LLM-Resume-Template",
-    fallbackStat: "★ 509"
-  },
-  {
-    name: "follow-rsi",
-    repo: "adongwanai/follow-rsi",
-    category: "RESEARCH",
-    desc: "人工审核的递归自我改进（RSI）进展追踪与 Harness 自进化证据库，核验留出集、同预算对照与跨模型迁移。",
-    url: "https://adongwanai.github.io/follow-rsi/",
-    fallbackStat: "★ 58"
-  },
-  {
-    name: "Awesome-Awesome-LLMs",
-    repo: "adongwanai/Awesome-Awesome-LLMs",
-    category: "INDEX",
-    desc: "精选 200+ 个高质量大模型与 Agent 开源仓库的分类元索引。",
-    url: "https://github.com/adongwanai/Awesome-Awesome-LLMs",
-    fallbackStat: "★ 47"
-  },
-  {
-    name: "adong-skills",
-    repo: "adongwanai/adong-skills",
-    category: "SKILLS",
-    desc: "日常在 Claude Code / Codex / Antigravity 自用的 9 个独立模块：AI 日报、HF 论文站、顶会去 AI 味、多端写作与求职系统。",
-    url: "https://github.com/adongwanai/adong-skills",
-    fallbackStat: "★ 36"
-  },
-  {
-    name: "yanqi-obsidian",
-    repo: "adongwanai/yanqi-obsidian",
-    category: "PLUGIN",
-    desc: "Obsidian 图文排版插件：将本地 Markdown 笔记直接导出为小红书、B 站与抖音分页卡片。",
-    url: "https://github.com/adongwanai/yanqi-obsidian",
-    fallbackStat: "★ 32"
-  },
-  {
-    name: "adong-ai-daily",
-    repo: "adongwanai/adong-ai-daily",
-    category: "DAILY WEB",
-    desc: "每天 09:00 自动直连 19 路一手与中文信源，并查集跨源去重 + 一线工程趋势判断静态站（含 Atom RSS）。",
-    url: "https://adongwanai.github.io/adong-ai-daily/",
-    fallbackStat: "DAILY"
-  },
-  {
-    name: "hf-daily-papers",
-    repo: "adongwanai/hf-daily-papers",
-    category: "DAILY WEB",
-    desc: "Hugging Face 每日最新论文去套话精读账本，支持月度热力日历、专题综述与跨月秒级检索。",
-    url: "https://adongwanai.github.io/hf-daily-papers/",
-    fallbackStat: "DAILY"
-  },
-  {
-    name: "learn-deepseek-harness",
-    repo: "adongwanai/learn-deepseek-harness",
-    category: "COURSE",
-    desc: "12 章可运行 Mini DeepSeek Harness 源码课程与在线交互式 Workbench。",
-    url: "https://adongwanai.github.io/learn-deepseek-harness/",
-    fallbackStat: "12 CHAPS"
-  },
-  {
-    name: "hybrid-router-oss",
-    repo: "adongwanai/hybrid-router-oss",
-    category: "GATEWAY",
-    desc: "隐私优先、兼容 OpenAI 接口的端-边-云混合推理自适应路由调度网关。",
-    url: "https://github.com/adongwanai/hybrid-router-oss",
-    fallbackStat: "OSS"
-  },
-  {
-    name: "agent-ready-template",
-    repo: "adongwanai/agent-ready-template",
-    category: "TEMPLATE",
-    desc: "面向 Coding Agents 的 Harness-first 仓库骨架，让智能体读完规约即可在边界内接手迭代。",
-    url: "https://github.com/adongwanai/agent-ready-template",
-    fallbackStat: "OSS"
-  }
-];
+const rawProjects = (await getCollection('projects')).filter((p) => p.slug !== 'vibecoding');
 
-const reposWithStats = await Promise.all(
-  repoEntries.map(async (item) => {
-    if (!item.repo || item.fallbackStat === "DAILY" || item.fallbackStat === "12 CHAPS" || item.fallbackStat === "OSS") {
-      return { ...item, stat: item.fallbackStat };
-    }
-    try {
-      const res = await fetch(`https://api.github.com/repos/${item.repo}`);
-      if (res.ok) {
-        const data = await res.json();
-        const count = Number(data.stargazers_count || 0);
-        if (count > 0) {
-          const formatted = count >= 1000 ? `${(count / 1000).toFixed(1)}k` : String(count);
-          return { ...item, stat: `★ ${formatted}` };
+// Repo map so GitHub Pages links also pull live GitHub stars/forks where meaningful
+const repoOverride: Record<string, string> = {
+  'agent-guide': 'adongwanai/AgentGuide',
+  'follow-rsi': 'adongwanai/follow-rsi',
+};
+
+const projectStats = await Promise.all(
+  rawProjects.map(async (p) => {
+    let stars = p.data.stars || '0';
+    let forks = p.data.forks || '0';
+
+    const match = p.data.link.match(/github\.com\/([^/]+\/[^/]+)/);
+    const repo = repoOverride[p.slug] || (match ? match[1] : '');
+
+    if (repo) {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${repo}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (typeof data.stargazers_count === 'number' && data.stargazers_count > 0) {
+            stars =
+              data.stargazers_count >= 1000
+                ? (data.stargazers_count / 1000).toFixed(1) + 'k'
+                : data.stargazers_count.toString();
+          }
+          if (typeof data.forks_count === 'number' && data.forks_count > 0) {
+            forks = data.forks_count.toString();
+          }
         }
-      }
-    } catch {}
-    return { ...item, stat: item.fallbackStat };
+      } catch {}
+    }
+    return { ...p, dynamicStars: stars, dynamicForks: forks };
   })
 );
 
+const sortedProjects = projectStats.sort((a, b) => a.data.order - b.data.order);
+const latestPosts = (await getCollection('posts'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
 const livePortals = [
   {
-    cadence: "UPDATED DAILY · 09:00 CST",
-    title: "阿东 AI 日报",
-    slug: "adongwanai.github.io/adong-ai-daily",
-    desc: "直连 X 建设者推文、播客、GitHub Trending、HN、HF/arXiv 与 9 家中文媒体。并查集跨源去重，每天置顶 30 秒主线与 4–6 条工程趋势判断。",
+    topBar: "border-t-4 border-t-blue-600",
+    badge: "12.3k+ Stars · 开源主站",
+    badgeCls: "bg-blue-50 text-blue-800 border-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/30",
+    title: "AgentGuide · AI Agent 学习与面试主库",
+    desc: "围绕“做得出、跑得稳、测得准、讲得清”组织的系统知识库，内置 Vibe Research 顶会科研指南与 12,960 道大模型面经题库。",
+    domain: "adongwanai.github.io/AgentGuide",
+    cta: "进入主站 ↗",
+    url: "https://adongwanai.github.io/AgentGuide/"
+  },
+  {
+    topBar: "border-t-4 border-t-amber-500",
+    badge: "每日 09:00 自动发布 · 支持 RSS",
+    badgeCls: "bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30",
+    title: "阿东 AI 日报 · 多源行业情报账本",
+    desc: "免登录直连 X 建设者推文、播客、GitHub Trending、HN 与 9 家中文媒体，并查集跨源去重 + 每日主线与一线工程判断。",
+    domain: "adongwanai.github.io/adong-ai-daily",
+    cta: "阅读今日早报 ↗",
     url: "https://adongwanai.github.io/adong-ai-daily/"
   },
   {
-    cadence: "UPDATED DAILY · ARXIV & HF",
-    title: "HF 每日论文账本",
-    slug: "adongwanai.github.io/hf-daily-papers",
-    desc: "逐篇抠出当日 Hugging Face 论文要解决的具体痛点、核心改动与实验对比数字。砍掉公关形容词，配月度热力日历与跨期全文检索。",
+    topBar: "border-t-4 border-t-indigo-600",
+    badge: "每日论文深读 · 月度热力归档",
+    badgeCls: "bg-indigo-50 text-indigo-800 border-indigo-200 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/30",
+    title: "HF 每日论文账本 · 痛点、方法与定量结果",
+    desc: "逐篇抠出当日 Hugging Face 最新论文解决的具体边界、核心机制改动与实验对比数字，砍掉公关套话，支持跨月秒级搜索。",
+    domain: "adongwanai.github.io/hf-daily-papers",
+    cta: "进入论文站 ↗",
     url: "https://adongwanai.github.io/hf-daily-papers/"
   },
   {
-    cadence: "HUMAN-REVIEWED EVIDENCE",
-    title: "Follow RSI 自进化追踪库",
-    slug: "adongwanai.github.io/follow-rsi",
-    desc: "追踪递归自我改进（RSI）与 Agent Harness 演化进展。读论文时一起核对留出集、同预算对照、跨模型迁移与开源代码，未知项保留未知。",
+    topBar: "border-t-4 border-t-emerald-600",
+    badge: "人工逐篇审核 · 实验证据库",
+    badgeCls: "bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30",
+    title: "Follow RSI · 递归自我改进与 Harness 演化",
+    desc: "追踪 Agent 如何根据执行轨迹与反馈改进提示、工具、记忆与技能，逐篇核对留出集、同预算对照与跨模型迁移证据。",
+    domain: "adongwanai.github.io/follow-rsi",
+    cta: "查看证据库 ↗",
     url: "https://adongwanai.github.io/follow-rsi/"
-  },
-  {
-    cadence: "12.3K+ STARS · OPEN HANDBOOK",
-    title: "AgentGuide 学习与求职主站",
-    slug: "adongwanai.github.io/AgentGuide",
-    desc: "围绕“做得出、跑得稳、测得准、讲得清”组织的系统知识库，内置 Vibe Research 科研投稿指南与 12,960 道大模型/Agent 面经题库。",
-    url: "https://adongwanai.github.io/AgentGuide/"
   }
 ];
 ---
 
 <Layout>
-  <div class="max-w-[980px] mx-auto px-5">
+  <!-- Hero + Full 8-Channel Social Matrix (Item 5) -->
+  <Hero />
 
-    <!-- HERO / EDITORIAL DOSSIER HEADER -->
-    <section class="pt-12 pb-12 border-b border-rule dark:border-nightRule">
-      <div class="grid lg:grid-cols-12 gap-10 items-start">
-        <div class="lg:col-span-7 space-y-5">
-          <div class="font-mono text-[11px] tracking-widest uppercase text-subtle">
-            RESEARCHER &amp; ENGINEER · BEIJING
+  <!-- 01 · 4 Live Portals -->
+  <section id="portals" class="py-10">
+    <div class="max-w-[1140px] mx-auto px-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <div class="text-xs font-mono font-bold text-blue-700 dark:text-blue-400 uppercase tracking-wider mb-1">
+            01 · LIVE PORTALS
           </div>
-
-          <div>
-            <h1 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-ink dark:text-[#ECEAE3]">
-              阿东 <span class="font-sans font-normal text-xl sm:text-2xl text-subtle ml-1.5">/ Adong</span>
-            </h1>
-            <p class="text-sm sm:text-base font-medium text-muted dark:text-gray-300 mt-2">
-              AI 四小龙 RSI 算法工程师 · 前联想 Agent 架构师 · 前百度高级研发
-            </p>
-          </div>
-
-          <div class="space-y-3.5 text-[15px] leading-[1.78] text-muted dark:text-gray-300">
-            <p>
-              中科院自动化所（CASIA）人工智能硕士。目前主要做两块研究与工程：一是长程任务里 Agent 如何在端侧与云端模型之间做逐步自适应调度（<strong class="font-semibold text-ink dark:text-white">Router Harness</strong>）；二是固定基座权重的前提下，怎么利用真实执行轨迹、失败归因和评测反馈去持续改进提示、工具契约、记忆与可复用技能（<strong class="font-semibold text-ink dark:text-white">Harness RSI</strong>）。
-            </p>
-            <p>
-              平时有个习惯：遇到自己反复要干的活儿或者刚翻透的源码与论文，就顺手写成干净的脚本、教程或静态账本开源出来。能用两百行代码讲明白的事不套五层抽象，没有留出集和同预算对照的涨点也不拿出来吹。
-            </p>
-          </div>
-
-          <div class="pt-1 flex flex-wrap gap-x-5 gap-y-2 text-[13.5px] font-medium">
-            <a href="https://adongwanai.github.io/AgentGuide/" target="_blank" rel="noopener" class="text-accent dark:text-accent-dark underline underline-offset-4 decoration-accent/40 hover:decoration-accent">
-              AgentGuide 主站 ↗
-            </a>
-            <a href="https://adongwanai.github.io/follow-rsi/" target="_blank" rel="noopener" class="text-ink dark:text-[#ECEAE3] underline underline-offset-4 decoration-rule dark:decoration-nightRule hover:decoration-ink dark:hover:decoration-white">
-              Follow RSI ↗
-            </a>
-            <a href="https://adongwanai.github.io/adong-ai-daily/" target="_blank" rel="noopener" class="text-ink dark:text-[#ECEAE3] underline underline-offset-4 decoration-rule dark:decoration-nightRule hover:decoration-ink dark:hover:decoration-white">
-              阿东 AI 日报 ↗
-            </a>
-            <a href="https://adongwanai.github.io/hf-daily-papers/" target="_blank" rel="noopener" class="text-ink dark:text-[#ECEAE3] underline underline-offset-4 decoration-rule dark:decoration-nightRule hover:decoration-ink dark:hover:decoration-white">
-              HF 每日论文 ↗
-            </a>
-            <a href="/skills" class="text-ink dark:text-[#ECEAE3] underline underline-offset-4 decoration-rule dark:decoration-nightRule hover:decoration-ink dark:hover:decoration-white">
-              adong-skills (9) →
-            </a>
-          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+            正在持续运转的四座在线站点
+          </h2>
         </div>
-
-        <!-- Right: Structured Specification Dossier -->
-        <aside class="lg:col-span-5 bg-surface dark:bg-nightSurface border border-rule dark:border-nightRule text-[13px]">
-          <div class="px-4 py-2.5 border-b border-rule dark:border-nightRule flex items-center justify-between font-mono text-[11px] text-subtle">
-            <span>DOSSIER / METADATA</span>
-            <span>@adongwanai</span>
-          </div>
-          <dl class="divide-y divide-rule dark:divide-nightRule">
-            <div class="px-4 py-3 grid grid-cols-3 gap-2">
-              <dt class="font-mono text-[11px] uppercase text-subtle pt-0.5">Focus</dt>
-              <dd class="col-span-2 text-ink dark:text-gray-200 font-medium">Router Harness, Harness RSI, Agent Eval</dd>
-            </div>
-            <div class="px-4 py-3 grid grid-cols-3 gap-2">
-              <dt class="font-mono text-[11px] uppercase text-subtle pt-0.5">Education</dt>
-              <dd class="col-span-2 text-ink dark:text-gray-200">M.Eng. in AI, CASIA (中科院自动化所)</dd>
-            </div>
-            <div class="px-4 py-3 grid grid-cols-3 gap-2">
-              <dt class="font-mono text-[11px] uppercase text-subtle pt-0.5">Research</dt>
-              <dd class="col-span-2 text-ink dark:text-gray-200">EMNLP / AAAI First-Author</dd>
-            </div>
-            <div class="px-4 py-3 grid grid-cols-3 gap-2">
-              <dt class="font-mono text-[11px] uppercase text-subtle pt-0.5">GitHub</dt>
-              <dd class="col-span-2 font-mono tabular-nums text-ink dark:text-gray-200">
-                <a href="https://github.com/adongwanai" target="_blank" rel="noopener" class="hover:underline">13,500+ ★ · 1,600+ Forks ↗</a>
-              </dd>
-            </div>
-            <div class="px-4 py-3 grid grid-cols-3 gap-2">
-              <dt class="font-mono text-[11px] uppercase text-subtle pt-0.5">Community</dt>
-              <dd class="col-span-2 text-ink dark:text-gray-200">全网受众 100w+（同名：阿东玩AI）</dd>
-            </div>
-            <div class="px-4 py-3 grid grid-cols-3 gap-2">
-              <dt class="font-mono text-[11px] uppercase text-subtle pt-0.5">Channels</dt>
-              <dd class="col-span-2 flex flex-wrap gap-x-3 gap-y-1 text-xs">
-                <a href="https://www.xiaohongshu.com/user/profile/5f310fd50000000001009df5" target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-accent dark:hover:text-accent-dark">小红书</a>
-                <a href="https://mp.weixin.qq.com/s/x_aVihPiiNGRezICZ7k7eA" target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-accent dark:hover:text-accent-dark">公众号</a>
-                <a href="https://www.douyin.com/user/MS4wLjABAAAAFqjHp1IIOVdpXdbIzlROaoS1wLpWCfz442x6s2MLaJU" target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-accent dark:hover:text-accent-dark">抖音</a>
-                <a href="https://ccn7vpu5l5y8.feishu.cn/wiki/Uu5Pwkcjwio10ZkC82tct3MSn8i" target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-accent dark:hover:text-accent-dark">飞书实验室</a>
-              </dd>
-            </div>
-          </dl>
-        </aside>
+        <p class="text-sm text-slate-600 dark:text-slate-400">
+          零外部字体依赖、国内秒开，每天看动态、查论文、刷题按需直达
+        </p>
       </div>
-    </section>
 
-    <!-- 01 / LIVE LEDGERS & PORTALS -->
-    <section id="ledgers" class="py-12 border-b border-rule dark:border-nightRule">
-      <div class="grid lg:grid-cols-12 gap-8">
-        <div class="lg:col-span-3 space-y-2">
-          <div class="font-mono text-xs text-subtle">01 / LIVE SITES</div>
-          <h2 class="font-serif text-xl font-bold text-ink dark:text-[#ECEAE3]">在线账本与主站</h2>
-          <p class="text-xs text-muted dark:text-gray-400 leading-relaxed">
-            四座持续维护的独立静态站，均采用零外部字体与轻量索引设计，国内直连即开。
-          </p>
-        </div>
-
-        <div class="lg:col-span-9">
-          <div class="grid sm:grid-cols-2 gap-px bg-rule dark:bg-nightRule border border-rule dark:border-nightRule">
-            {livePortals.map((p) => (
-              <a
-                href={p.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="group bg-surface dark:bg-nightSurface p-5 sm:p-6 hover:bg-sunk/65 dark:hover:bg-[#181C24] transition-colors flex flex-col justify-between gap-4"
-              >
-                <div class="space-y-2">
-                  <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-subtle">
-                    <span>{p.cadence}</span>
-                    <span class="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform text-ink dark:text-gray-300">↗</span>
-                  </div>
-                  <h3 class="text-base font-bold text-ink dark:text-white group-hover:text-accent dark:group-hover:text-accent-dark transition-colors">
-                    {p.title}
-                  </h3>
-                  <p class="text-[13px] text-muted dark:text-gray-400 leading-relaxed">
-                    {p.desc}
-                  </p>
-                </div>
-                <div class="font-mono text-[11px] text-subtle truncate pt-2 border-t border-rule/60 dark:border-nightRule">
-                  {p.slug}
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 02 / RESEARCH & ENGINEERING THESIS -->
-    <section id="research" class="py-12 border-b border-rule dark:border-nightRule">
-      <div class="grid lg:grid-cols-12 gap-8">
-        <div class="lg:col-span-3 space-y-2.5">
-          <div class="font-mono text-xs text-subtle">02 / THESIS</div>
-          <h2 class="font-serif text-xl font-bold text-ink dark:text-[#ECEAE3]">研究与工程主线</h2>
-          <p class="text-xs text-muted dark:text-gray-400 leading-relaxed">
-            基座模型升级很快，过度封装的厚框架往往几个月就过时；真正留得下来的是清晰的路由边界、沙盒契约和留出集评测。
-          </p>
-          <div class="pt-1">
-            <a
-              href="https://adongwanai.github.io/follow-rsi/articles/why-ai-self-improvement.html"
-              target="_blank"
-              rel="noopener"
-              class="inline-block font-mono text-xs text-accent dark:text-accent-dark underline underline-offset-4"
-            >
-              读长文：《为什么 AI 还不会自我进化》 ↗
-            </a>
-          </div>
-        </div>
-
-        <div class="lg:col-span-9 divide-y divide-rule dark:divide-nightRule border-t border-b border-rule dark:border-nightRule">
-          <div class="py-5 grid sm:grid-cols-12 gap-3">
-            <div class="sm:col-span-4">
-              <div class="font-mono text-[11px] text-subtle">2.1 · ROUTING</div>
-              <h3 class="font-bold text-[15px] text-ink dark:text-white mt-0.5">Router Harness</h3>
-            </div>
-            <div class="sm:col-span-8 text-[13.5px] text-muted dark:text-gray-400 leading-relaxed">
-              研究执行循环内的多模型与端边云自适应调度：结合当前子任务复杂度、上下文长度、工具依赖与错误恢复状态进行逐步路由，在成功率、Token 成本、首字延迟和隐私之间算清楚账。参考实现：<a href="https://github.com/adongwanai/hybrid-router-oss" target="_blank" rel="noopener" class="text-ink dark:text-gray-200 underline underline-offset-2">hybrid-router-oss ↗</a>。
-            </div>
-          </div>
-
-          <div class="py-5 grid sm:grid-cols-12 gap-3">
-            <div class="sm:col-span-4">
-              <div class="font-mono text-[11px] text-subtle">2.2 · RUNTIME</div>
-              <h3 class="font-bold text-[15px] text-ink dark:text-white mt-0.5">Minimal Agent Runtime</h3>
-            </div>
-            <div class="sm:col-span-8 text-[13.5px] text-muted dark:text-gray-400 leading-relaxed">
-              拆解桌面级与仓库级 Coding Agent 的最小可靠运行时：状态转移、分层记忆、上下文压缩、后台 Sidecar 以及细粒度命令/网络权限审计。参考课程：<a href="https://github.com/adongwanai/learn-workbuddy" target="_blank" rel="noopener" class="text-ink dark:text-gray-200 underline underline-offset-2">learn-workbuddy ↗</a> 与 <a href="https://adongwanai.github.io/learn-deepseek-harness/" target="_blank" rel="noopener" class="text-ink dark:text-gray-200 underline underline-offset-2">learn-deepseek-harness ↗</a>。
-            </div>
-          </div>
-
-          <div class="py-5 grid sm:grid-cols-12 gap-3">
-            <div class="sm:col-span-4">
-              <div class="font-mono text-[11px] text-subtle">2.3 · EVOLUTION</div>
-              <h3 class="font-bold text-[15px] text-ink dark:text-white mt-0.5">Harness RSI（自进化）</h3>
-            </div>
-            <div class="sm:col-span-8 text-[13.5px] text-muted dark:text-gray-400 leading-relaxed">
-              探索在冻结基座权重时，如何从真实失败轨迹与验证器信号中运行 Propose–Test–Select 循环，自动修订编排逻辑、工具描述与可复用 Skills，并严格检验修改在未见任务（Holdout）上的迁移收益。追踪库：<a href="https://adongwanai.github.io/follow-rsi/" target="_blank" rel="noopener" class="text-ink dark:text-gray-200 underline underline-offset-2">follow-rsi ↗</a>。
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 / SELECTED OPEN SOURCE LEDGER -->
-    <section id="work" class="py-12 border-b border-rule dark:border-nightRule">
-      <div class="grid lg:grid-cols-12 gap-8">
-        <div class="lg:col-span-3 space-y-2">
-          <div class="font-mono text-xs text-subtle">03 / OPEN SOURCE</div>
-          <h2 class="font-serif text-xl font-bold text-ink dark:text-[#ECEAE3]">开源仓库账本</h2>
-          <p class="text-xs text-muted dark:text-gray-400 leading-relaxed">
-            12 个代表性公开项目，涵盖系统教程、研究证据库、每日情报站与日常效率工具。
-          </p>
-        </div>
-
-        <div class="lg:col-span-9 border-t border-b border-rule dark:border-nightRule divide-y divide-rule dark:divide-nightRule">
-          {reposWithStats.map((r) => (
-            <a
-              href={r.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group py-3.5 px-2 -mx-2 hover:bg-sunk/60 dark:hover:bg-[#161A22] transition-colors flex items-baseline justify-between gap-4"
-            >
-              <div class="min-w-0 flex-1">
-                <div class="flex items-baseline gap-2.5 flex-wrap">
-                  <span class="font-mono font-semibold text-[14px] text-ink dark:text-white group-hover:text-accent dark:group-hover:text-accent-dark transition-colors">
-                    {r.name}
-                  </span>
-                  <span class="font-mono text-[10.5px] text-subtle uppercase tracking-wider">
-                    [{r.category}]
-                  </span>
-                </div>
-                <p class="text-[13px] text-muted dark:text-gray-400 mt-0.5 leading-relaxed">
-                  {r.desc}
-                </p>
+      <div class="grid md:grid-cols-2 gap-5">
+        {livePortals.map((p) => (
+          <a
+            href={p.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class={`group bg-white dark:bg-nightCard border border-slate-200 dark:border-nightLine ${p.topBar} rounded-2xl p-6 shadow-sm hover:border-blue-500 dark:hover:border-blue-400 hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-5`}
+          >
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-3 flex-wrap">
+                <span class={`px-2.5 py-1 rounded-md text-xs font-bold border ${p.badgeCls}`}>
+                  {p.badge}
+                </span>
+                <span class="text-xs font-mono text-slate-500 dark:text-slate-400">{p.domain}</span>
               </div>
-              <div class="font-mono text-xs tabular-nums text-subtle group-hover:text-ink dark:group-hover:text-white whitespace-nowrap shrink-0">
-                {r.stat} <span class="ml-0.5">↗</span>
-              </div>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 / READING & CAREER TRACKS -->
-    <section id="tracks" class="py-12 border-b border-rule dark:border-nightRule">
-      <div class="grid lg:grid-cols-12 gap-8">
-        <div class="lg:col-span-3 space-y-2">
-          <div class="font-mono text-xs text-subtle">04 / GUIDES</div>
-          <h2 class="font-serif text-xl font-bold text-ink dark:text-[#ECEAE3]">两条学习路线</h2>
-          <p class="text-xs text-muted dark:text-gray-400 leading-relaxed">
-            如果你准备转行或深耕 Agent 岗位，不用把所有仓库从头翻一遍，按目标选一条顺着做就行。
-          </p>
-        </div>
-
-        <div class="lg:col-span-9 grid sm:grid-cols-2 gap-6">
-          <div class="bg-surface dark:bg-nightSurface border border-rule dark:border-nightRule p-6 flex flex-col justify-between">
-            <div>
-              <div class="font-mono text-[11px] text-subtle mb-1">TRACK A · SYSTEMS &amp; ENGINEERING</div>
-              <h3 class="text-base font-bold text-ink dark:text-white mb-2">Agent 开发与系统工程线</h3>
-              <p class="text-xs text-muted dark:text-gray-400 leading-relaxed mb-4">
-                适合后端转型与 AI 应用/Infra 工程师：重点把状态循环、上下文治理、MCP 沙盒和离线评测集跑通。
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors">
+                {p.title}
+              </h3>
+              <p class="text-[14.5px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                {p.desc}
               </p>
-              <ol class="space-y-2.5 text-[13px] border-t border-rule dark:border-nightRule pt-3.5">
-                <li class="flex justify-between gap-2">
-                  <a href="https://github.com/adongwanai/AgentGuide/blob/main/docs/05-roadmaps/learning-roadmap-development.md" target="_blank" rel="noopener" class="hover:underline text-ink dark:text-gray-200"><span class="font-mono text-xs text-subtle mr-2">01</span>开发岗 8–12 周学习大纲</a>
-                  <span class="font-mono text-xs text-subtle">↗</span>
-                </li>
-                <li class="flex justify-between gap-2">
-                  <a href="https://github.com/adongwanai/learn-workbuddy" target="_blank" rel="noopener" class="hover:underline text-ink dark:text-gray-200"><span class="font-mono text-xs text-subtle mr-2">02</span>手搓 24 章桌面级 Agent Harness</a>
-                  <span class="font-mono text-xs text-subtle">↗</span>
-                </li>
-                <li class="flex justify-between gap-2">
-                  <a href="https://adongwanai.github.io/learn-deepseek-harness/" target="_blank" rel="noopener" class="hover:underline text-ink dark:text-gray-200"><span class="font-mono text-xs text-subtle mr-2">03</span>Mini DeepSeek Harness 实验台</a>
-                  <span class="font-mono text-xs text-subtle">↗</span>
-                </li>
-                <li class="flex justify-between gap-2">
-                  <a href="https://adongwanai.github.io/AgentGuide/interview/" target="_blank" rel="noopener" class="hover:underline text-ink dark:text-gray-200"><span class="font-mono text-xs text-subtle mr-2">04</span>刷系统设计与高频面经题库</a>
-                  <span class="font-mono text-xs text-subtle">↗</span>
-                </li>
-              </ol>
             </div>
-          </div>
-
-          <div class="bg-surface dark:bg-nightSurface border border-rule dark:border-nightRule p-6 flex flex-col justify-between">
-            <div>
-              <div class="font-mono text-[11px] text-subtle mb-1">TRACK B · POST-TRAINING &amp; RESEARCH</div>
-              <h3 class="text-base font-bold text-ink dark:text-white mb-2">Agent 算法、RL 与科研线</h3>
-              <p class="text-xs text-muted dark:text-gray-400 leading-relaxed mb-4">
-                适合算法岗候选人与硕博研究者：聚焦轨迹合成、DPO / GRPO、防 Reward Hacking、自进化评测与论文写作。
-              </p>
-              <ol class="space-y-2.5 text-[13px] border-t border-rule dark:border-nightRule pt-3.5">
-                <li class="flex justify-between gap-2">
-                  <a href="https://github.com/adongwanai/AgentGuide/blob/main/docs/05-roadmaps/learning-roadmap-algorithm.md" target="_blank" rel="noopener" class="hover:underline text-ink dark:text-gray-200"><span class="font-mono text-xs text-subtle mr-2">01</span>算法岗 10–15 周原理与实验线</a>
-                  <span class="font-mono text-xs text-subtle">↗</span>
-                </li>
-                <li class="flex justify-between gap-2">
-                  <a href="https://adongwanai.github.io/AgentGuide/research/" target="_blank" rel="noopener" class="hover:underline text-ink dark:text-gray-200"><span class="font-mono text-xs text-subtle mr-2">02</span>Vibe Research 顶会投稿工作流</a>
-                  <span class="font-mono text-xs text-subtle">↗</span>
-                </li>
-                <li class="flex justify-between gap-2">
-                  <a href="https://adongwanai.github.io/hf-daily-papers/" target="_blank" rel="noopener" class="hover:underline text-ink dark:text-gray-200"><span class="font-mono text-xs text-subtle mr-2">03</span>每日跟进 HF 论文账本与综述</a>
-                  <span class="font-mono text-xs text-subtle">↗</span>
-                </li>
-                <li class="flex justify-between gap-2">
-                  <a href="https://github.com/adongwanai/LLM-Resume-Template" target="_blank" rel="noopener" class="hover:underline text-ink dark:text-gray-200"><span class="font-mono text-xs text-subtle mr-2">04</span>使用 LaTeX 模板打磨算法简历</a>
-                  <span class="font-mono text-xs text-subtle">↗</span>
-                </li>
-              </ol>
+            <div class="pt-3 border-t border-slate-100 dark:border-nightLine flex items-center justify-between text-sm font-bold text-blue-700 dark:text-blue-400">
+              <span>{p.cta}</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
             </div>
-          </div>
-        </div>
+          </a>
+        ))}
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 05 / EXPERIENCE & CONTACT -->
-    <section id="about" class="pt-12 pb-4">
-      <div class="grid lg:grid-cols-12 gap-8">
-        <div class="lg:col-span-3 space-y-2">
-          <div class="font-mono text-xs text-subtle">05 / BIO</div>
-          <h2 class="font-serif text-xl font-bold text-ink dark:text-[#ECEAE3]">经历与联络</h2>
-        </div>
+  <!-- 02 · OpenClaw (龙虾养成日记 + 架构) & Core Research Pillars (Item 2) -->
+  <OperatingSystem />
 
-        <div class="lg:col-span-9 space-y-8">
-          <div class="divide-y divide-rule dark:divide-nightRule border-t border-b border-rule dark:border-nightRule text-[13.5px]">
-            <div class="py-3.5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-              <div>
-                <span class="font-semibold text-ink dark:text-white">AI 四小龙</span>
-                <span class="text-muted dark:text-gray-400 ml-2">· RSI（递归自我改进）算法工程师</span>
-              </div>
-              <span class="font-mono text-xs text-subtle">CURRENT</span>
-            </div>
-            <div class="py-3.5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-              <div>
-                <span class="font-semibold text-ink dark:text-white">Lenovo 联想</span>
-                <span class="text-muted dark:text-gray-400 ml-2">· Agent 架构师 / AI Native 创新组负责人（带 8 人团队，联想中国 AI 先锋奖 &amp; Outstanding）</span>
-              </div>
-              <span class="font-mono text-xs text-subtle">PREVIOUS</span>
-            </div>
-            <div class="py-3.5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-              <div>
-                <span class="font-semibold text-ink dark:text-white">Baidu 百度</span>
-                <span class="text-muted dark:text-gray-400 ml-2">· 高级研发工程师</span>
-              </div>
-              <span class="font-mono text-xs text-subtle">PREVIOUS</span>
-            </div>
-            <div class="py-3.5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-              <div>
-                <span class="font-semibold text-ink dark:text-white">中国科学院大学 · 中科院自动化所 (CASIA)</span>
-                <span class="text-muted dark:text-gray-400 ml-2">· 人工智能硕士（EMNLP / AAAI 一作）</span>
-              </div>
-              <span class="font-mono text-xs text-subtle">M.ENG.</span>
-            </div>
-          </div>
+  <!-- 03 · Featured Projects Grid incl. 🦞 龙虾赚钱日记 (Item 2) -->
+  <Projects projects={sortedProjects} />
 
-          <p class="text-[13.5px] text-muted dark:text-gray-400 leading-relaxed">
-            平时在小红书、微信公众号和抖音都叫 <strong class="font-semibold text-ink dark:text-white">阿东玩AI</strong>。如果你想看公开整理的学习笔记或加入交流群，可以直接访问飞书开放知识库 <a href="https://ccn7vpu5l5y8.feishu.cn/wiki/Uu5Pwkcjwio10ZkC82tct3MSn8i" target="_blank" rel="noopener" class="text-ink dark:text-white underline underline-offset-4">阿东的大模型实验室 ↗</a>，或者在对应开源仓库直接提 Issue。
-          </p>
-        </div>
-      </div>
-    </section>
+  <!-- 04 · Latest Articles & Essays (Item 6) -->
+  <LatestArticles posts={latestPosts} />
 
-  </div>
+  <!-- 05 · About Me Timeline & Tech Stack (Item 6) -->
+  <About />
+
+  <!-- 06 · Community & Cooperation (Item 6) -->
+  <Cooperation />
+
+  <!-- 07 · Interactive Terminal + Global Visitor Stats Map (Item 7) -->
+  <section class="py-10 space-y-8">
+    <Terminal />
+    <VisitorStats />
+  </section>
 </Layout>
