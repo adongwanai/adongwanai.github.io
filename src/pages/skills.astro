@@ -1,146 +1,133 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const skillCategories = [
+const skillGroups = [
   {
-    category: "每日情报与学术科研",
-    icon: "📡",
-    description: "我自己每天早起刷行业动态、啃最新论文和投顶会前改稿去 AI 味用的三套流程。",
+    index: "01 / INTELLIGENCE & RESEARCH",
+    title: "早起刷信息、看论文与改顶会初稿",
+    note: "我自己每天早上扫全网动态、啃 HF 论文以及投 NeurIPS / ICML / ACL 前挑刺去套话用的三个模块。",
     skills: [
       {
         name: "adong-ai-daily",
-        type: "Zero-Key Skill",
-        description: "免登录直连 19 路一手与中文 AI 信源，并查集跨源去重，生成交互式 HTML 账本与社群早报。",
-        command: "npx skills add adongwanai/adong-skills --skill adong-ai-daily -g",
-        icon: "📰"
+        tag: "STDLIB · ZERO KEY",
+        desc: "免登录并发抓取 X 建设者推文、播客、GitHub Trending、HN、HF/arXiv 与 9 家中文源，并查集跨源去重，产出单文件 HTML 账本与微信群早报。",
+        cmd: "npx skills add adongwanai/adong-skills --skill adong-ai-daily -g"
       },
       {
         name: "adong-daily-paper",
-        type: "Research Ledger",
-        description: "抓取 Hugging Face 每日论文，去套话拆解痛点、方法与定量结果，同步构建静态检索站。",
-        command: "npx skills add adongwanai/adong-skills --skill adong-daily-paper -g",
-        icon: "📑"
+        tag: "RESEARCH LEDGER",
+        desc: "抓取 Hugging Face 每日论文，把痛点、做法、实验对比数字抠出来存成 Markdown，并增量编译静态检索站。",
+        cmd: "npx skills add adongwanai/adong-skills --skill adong-daily-paper -g"
       },
       {
         name: "vibe-paper-deai",
-        type: "Paper Audit",
-        description: "顶会 Area Chair 视角审稿挑刺，在不改实验事实前提下清除论文里的 LLM 套话痕迹。",
-        command: "npx skills add adongwanai/adong-skills --skill vibe-paper-deai -g",
-        icon: "🔬"
+        tag: "AC AUDIT & REWRITE",
+        desc: "先按顶会 Area Chair 视角挑出初稿里虚张声势的 Claim 和空洞消融，再在不改任何实验事实的前提下把英文改回正常学者笔触。",
+        cmd: "npx skills add adongwanai/adong-skills --skill vibe-paper-deai -g"
       }
     ]
   },
   {
-    category: "Agent 求职、认知与技能封装",
-    icon: "🛠️",
-    description: "覆盖校招/社招简历审计与模拟面试、第一性原理架构取舍、开源仓库一键转 Skill。",
+    index: "02 / CAREER & ARCHITECTURE",
+    title: "找工作、做技术取舍与封新工具",
+    note: "面向校招社招简历与模拟面试、Agent 架构做减法、以及把外部开源项目快速打成标准 Skill。",
     skills: [
       {
         name: "agent-career-kit",
-        type: "Career System",
-        description: "面向 Agent 开发与算法双方向：事实库隔离、定向 LaTeX 简历、45 分钟追问模拟面试与作品集生成。",
-        command: "npx skills add adongwanai/adong-skills --skill agent-career-kit -g",
-        icon: "💼"
+        tag: "CAREER SYSTEM",
+        desc: "支持开发与算法双方向：导入旧简历建事实库（防编造经历），按目标 JD 出 Overleaf/PDF 简历、跑 45 分钟追问模拟面试与个人作品集。",
+        cmd: "npx skills add adongwanai/adong-skills --skill agent-career-kit -g"
       },
       {
         name: "andrej-karpathy-perspective",
-        type: "Mental Model",
-        description: "基于 Karpathy 历年一手演讲与访谈原话，评审 Agent Loop 交互边界与规划学习路径。",
-        command: "npx skills add adongwanai/adong-skills --skill andrej-karpathy-perspective -g",
-        icon: "🧠"
+        tag: "FIRST PRINCIPLES",
+        desc: "内置系统整理的 Karpathy 历年演讲、博客与访谈原话，适合在设计 Agent Loop 边界或规划学习路线时做对照。",
+        cmd: "npx skills add adongwanai/adong-skills --skill andrej-karpathy-perspective -g"
       },
       {
         name: "github-to-skill",
-        type: "Skill Builder",
-        description: "评估优质 GitHub 仓库结构，自动生成目录自包含的标准 SKILL.md 与脚本骨架。",
-        command: "npx skills add adongwanai/adong-skills --skill github-to-skill -g",
-        icon: "📦"
+        tag: "SKILL PACKAGING",
+        desc: "自动翻完目标 GitHub 仓库的目录、脚本与说明，起好一份遵循渐进式披露规范的自包含 SKILL.md 目录骨架。",
+        cmd: "npx skills add adongwanai/adong-skills --skill github-to-skill -g"
       }
     ]
   },
   {
-    category: "多平台技术内容写作",
-    icon: "✍️",
-    description: "先聊亲手跑过什么、数字是多少，按掉公关废话——覆盖公众号、小红书与 X。",
+    index: "03 / WRITING",
+    title: "写公众号长文、小红书卡片与 X Thread",
+    note: "核心规矩就一条：逼着先聊亲手试过什么、数字是多少，把“总而言之、意义重大”这类废话全按掉。",
     skills: [
       {
         name: "adong-wechat-writer",
-        type: "Writing Skill",
-        description: "一线工程师语感撰写微信公众号深度技术长文（选题质检 → 成稿 → 去套话）。",
-        command: "npx skills add adongwanai/adong-skills --skill adong-wechat-writer -g",
-        icon: "📝"
+        tag: "LONG-FORM",
+        desc: "一线工程师口吻写微信公众号深度技术长文（选题质检 → 初稿 → 去套话精修）。",
+        cmd: "npx skills add adongwanai/adong-skills --skill adong-wechat-writer -g"
       },
       {
         name: "adong-xhs-writer",
-        type: "Writing Skill",
-        description: "产出小红书 300–800 字高密度技术图文文案与 6–9 页卡片分镜排版建议。",
-        command: "npx skills add adongwanai/adong-skills --skill adong-xhs-writer -g",
-        icon: "📕"
+        tag: "VISUAL CARDS",
+        desc: "产出小红书 300–800 字高密度技术干货文案与 6–9 页图文卡片分页脚本。",
+        cmd: "npx skills add adongwanai/adong-skills --skill adong-xhs-writer -g"
       },
       {
         name: "adong-x-writer",
-        type: "Writing Skill",
-        description: "提炼核心技术判断，生成高信息密度单推或结构化 X / Twitter Thread。",
-        command: "npx skills add adongwanai/adong-skills --skill adong-x-writer -g",
-        icon: "🐦"
+        tag: "THREADS",
+        desc: "提炼核心工程判断，生成单条高信息量推文或结构化 X / Twitter Thread。",
+        cmd: "npx skills add adongwanai/adong-skills --skill adong-x-writer -g"
       }
     ]
   }
 ];
 ---
 
-<Layout title="Agent Skills 库 - 阿东玩AI">
-  <div class="pt-32 pb-24 px-6 max-w-7xl mx-auto">
-    <div class="text-center mb-16">
-      <div class="inline-flex items-center gap-2 px-3 py-1 bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-full text-sm text-accent mb-6">
-        <span>✨</span>
-        <span>Capabilities Expansion</span>
+<Layout title="adong-skills · 阿东自用的 9 个实战 Agent Skills">
+  <div class="max-w-[980px] mx-auto px-5 pt-12 pb-8">
+    <header class="pb-10 border-b border-rule dark:border-nightRule max-w-3xl space-y-4">
+      <div class="font-mono text-[11px] tracking-widest uppercase text-subtle">
+        CLAUDE CODE · CODEX · ANTIGRAVITY · CURSOR
       </div>
-      <h1 class="text-4xl md:text-5xl font-bold mb-6 text-gray-900 dark:text-white">adong-skills · 实战 Agent Skills 库</h1>
-      <p class="text-gray-500 dark:text-gray-400 max-w-2xl mx-auto text-lg leading-relaxed mb-6">
-        这里整理了我每天在 Claude Code、Codex 和 Antigravity 里实际在跑的 9 个自包含 Skills。点下方命令即可按需安装，完整源码开源在 <a href="https://github.com/adongwanai/adong-skills" target="_blank" class="text-accent underline">github.com/adongwanai/adong-skills</a>。
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-ink dark:text-[#ECEAE3]">
+        adong-skills
+      </h1>
+      <p class="text-[15px] text-muted dark:text-gray-300 leading-relaxed">
+        这里是我自己每天真正在跑的 9 个独立 Skills。把怎么抓一手信源去重、怎么卡住格式不让模型瞎编链接、怎么按掉文章和论文里的套话写成了脚本和参考样本。看上哪个直接复制下面的命令装就行，完整源码在 <a href="https://github.com/adongwanai/adong-skills" target="_blank" rel="noopener" class="text-accent dark:text-accent-dark underline underline-offset-4">github.com/adongwanai/adong-skills ↗</a>。
       </p>
-    </div>
+    </header>
 
-    <div class="flex flex-col gap-16">
-      {skillCategories.map(section => (
-        <section class="relative">
-          <div class="flex items-center gap-3 mb-8 pb-4 border-b border-gray-200 dark:border-white/10">
-            <span class="text-3xl bg-white dark:bg-secondary/80 p-3 rounded-xl border border-gray-200 dark:border-white/5 shadow-sm dark:shadow-inner">{section.icon}</span>
-            <div>
-              <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100">{section.category}</h2>
-              <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">{section.description}</p>
-            </div>
+    <div class="divide-y divide-rule dark:divide-nightRule">
+      {skillGroups.map((group) => (
+        <section class="py-12 grid lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-3 space-y-2">
+            <div class="font-mono text-xs text-subtle">{group.index}</div>
+            <h2 class="font-serif text-lg font-bold text-ink dark:text-[#ECEAE3]">{group.title}</h2>
+            <p class="text-xs text-muted dark:text-gray-400 leading-relaxed">{group.note}</p>
           </div>
-          
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {section.skills.map(skill => (
-              <div class="bg-white dark:bg-secondary/50 backdrop-blur-sm border border-gray-200 dark:border-white/10 rounded-xl p-6 hover:border-accent/50 dark:hover:border-accent/50 hover:bg-gray-50 dark:hover:bg-secondary transition-all duration-300 group shadow-sm hover:shadow-md dark:shadow-none">
-                <div class="flex justify-between items-start mb-4">
-                  <div class="text-3xl bg-gray-100 dark:bg-white/5 p-3 rounded-lg group-hover:bg-blue-50 dark:group-hover:bg-accent/10 transition-colors">
-                    {skill.icon}
-                  </div>
-                  <span class="px-2 py-1 bg-gray-100 dark:bg-white/5 rounded text-xs font-mono text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-white/5 whitespace-nowrap">
-                    {skill.type}
-                  </span>
-                </div>
-                
-                <h3 class="text-xl font-bold mb-2 group-hover:text-accent dark:group-hover:text-white text-gray-900 dark:text-gray-100 transition-colors">{skill.name}</h3>
-                <p class="text-gray-500 dark:text-gray-400 text-sm mb-6 leading-relaxed min-h-[40px]">
-                  {skill.description}
-                </p>
 
-                <div class="bg-gray-50 dark:bg-black/40 rounded-lg p-3 flex items-center justify-between gap-2 border border-gray-200 dark:border-white/5 group-hover:border-blue-200 dark:group-hover:border-accent/20 transition-all duration-300">
-                  <code class="text-xs font-mono text-accent truncate flex-1" title={skill.command}>{skill.command}</code>
-                  <button
-                    class="copy-btn text-gray-400 hover:text-gray-900 dark:text-gray-500 dark:hover:text-white transition-all duration-300 shrink-0 p-1 min-h-[32px] min-w-[32px] flex items-center justify-center rounded hover:bg-gray-200 dark:hover:bg-white/10 cursor-pointer"
-                    data-command={skill.command}
-                    aria-label="Copy command"
+          <div class="lg:col-span-9 space-y-4">
+            {group.skills.map((s) => (
+              <div class="bg-surface dark:bg-nightSurface border border-rule dark:border-nightRule p-5 space-y-3">
+                <div class="flex items-baseline justify-between gap-3 flex-wrap">
+                  <a
+                    href={`https://github.com/adongwanai/adong-skills/tree/main/${s.name}`}
+                    target="_blank"
+                    rel="noopener"
+                    class="font-mono font-bold text-sm text-ink dark:text-white hover:text-accent dark:hover:text-accent-dark underline underline-offset-4 decoration-rule dark:decoration-nightRule"
                   >
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                    </svg>
+                    {s.name} ↗
+                  </a>
+                  <span class="font-mono text-[10.5px] text-subtle">{s.tag}</span>
+                </div>
+                <p class="text-[13.5px] text-muted dark:text-gray-400 leading-relaxed">
+                  {s.desc}
+                </p>
+                <div class="bg-paper dark:bg-night border border-rule dark:border-nightRule px-3.5 py-2 flex items-center justify-between gap-3">
+                  <code class="font-mono text-xs text-ink dark:text-gray-200 truncate">{s.cmd}</code>
+                  <button
+                    class="copy-btn font-mono text-[11px] text-subtle hover:text-ink dark:hover:text-white shrink-0 px-2 py-1 border border-transparent hover:border-rule dark:hover:border-nightRule cursor-pointer"
+                    data-command={s.cmd}
+                    aria-label="复制安装命令"
+                  >
+                    COPY
                   </button>
                 </div>
               </div>
@@ -149,49 +136,20 @@ const skillCategories = [
         </section>
       ))}
     </div>
-
-    <div class="mt-20 text-center">
-      <div class="inline-flex flex-col items-center p-8 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-secondary dark:to-black/50 rounded-2xl border border-gray-200 dark:border-white/10 shadow-lg relative overflow-hidden group">
-        <div class="absolute inset-0 bg-blue-50 dark:bg-accent/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-        <h3 class="text-xl font-bold mb-3 relative z-10 text-gray-900 dark:text-white">如何部署与使用？</h3>
-        <p class="text-gray-500 dark:text-gray-400 text-sm mb-6 max-w-md relative z-10 leading-relaxed">
-          上述 Skills 配置大多数支持通过 MCP 协议快速集成到各类 AI 编辑器（如 Cursor、Wind Surf、Claude Desktop）中。
-        </p>
-        <a href="https://github.com/adongwanai" target="_blank" class="px-6 py-2 bg-white dark:bg-white/10 hover:bg-gray-50 dark:hover:bg-white/20 border border-gray-200 dark:border-white/10 rounded-full text-gray-900 dark:text-white transition-all font-medium flex items-center justify-center gap-2 relative z-10 shadow-sm">
-          查看部署指南 <span class="text-xl leading-none">→</span>
-        </a>
-      </div>
-    </div>
   </div>
 </Layout>
 
 <script>
-  // Copy to clipboard functionality
-  document.querySelectorAll('.copy-btn').forEach(btn => {
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      const command = btn.getAttribute('data-command');
-      if (!command) return;
-
+      const cmd = btn.getAttribute('data-command');
+      if (!cmd) return;
       try {
-        await navigator.clipboard.writeText(command);
-
-        // Show success feedback
-        const originalHTML = btn.innerHTML;
-        btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
-        btn.classList.add('text-green-500');
-        btn.setAttribute('aria-label', 'Copied!');
-
-        // Reset after 2 seconds
-        setTimeout(() => {
-          btn.innerHTML = originalHTML;
-          btn.classList.remove('text-green-500');
-          btn.setAttribute('aria-label', 'Copy command');
-        }, 2000);
-      } catch (err) {
-        console.error('Failed to copy:', err);
-        btn.classList.add('text-red-500');
-        setTimeout(() => btn.classList.remove('text-red-500'), 2000);
-      }
+        await navigator.clipboard.writeText(cmd);
+        const prev = btn.textContent;
+        btn.textContent = 'COPIED';
+        setTimeout(() => { btn.textContent = prev; }, 1600);
+      } catch {}
     });
   });
 </script>

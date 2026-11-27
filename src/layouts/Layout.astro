@@ -15,8 +15,8 @@ interface Props {
 }
 
 const {
-  title = '阿东玩AI - Vibe Coding',
-  description = '大模型算法工程师 | AI Agent 开发者 | Vibe Coding 实践者'
+  title = '阿东 (Adong) · Router Harness & Harness RSI',
+  description = '中科院自动化所硕士，RSI 算法工程师。研究 Router Harness 与递归自我改进（Harness RSI），维护 AgentGuide、Follow RSI、阿东 AI 日报与 HF 每日论文账本。'
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -32,252 +32,110 @@ const getPath = (path: string) => {
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href={getPath('/favicon.svg')} />
     <link rel="canonical" href={canonicalURL} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
 
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="https://adongwanai.github.io/og-image.jpg" />
     <meta property="og:locale" content="zh_CN" />
-    <meta property="og:site_name" content="阿东玩AI" />
+    <meta property="og:site_name" content="阿东玩 AI (Adong)" />
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={canonicalURL} />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content="https://adongwanai.github.io/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
 
-    <!-- Additional SEO -->
-    <meta name="keywords" content="AI Agent Architect, RAG Pipeline Expert, LLM Orchestration, AI-Native Product Builder, Vibe Coding" />
-    <meta name="author" content="阿东玩AI - Super Individual Builder" />
-    <meta name="theme-color" content="#3b82f6" />
-    <script type="application/ld+json">
+    <script is:inline type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
-        "name": "阿东玩AI",
+        "name": "阿东 (Adong)",
+        "alternateName": "阿东玩AI",
         "url": "https://adongwanai.github.io",
-        "image": "https://adongwanai.github.io/og-image.jpg",
         "sameAs": [
           "https://github.com/adongwanai",
           "https://www.xiaohongshu.com/user/profile/5f310fd50000000001009df5"
         ],
-        "jobTitle": "AI Agent Architect & Builder",
-        "worksFor": {
-          "@type": "Organization",
-          "name": "Super Individual Ecosystem"
-        },
-        "description": "Empowering developers to become AI-Native Product Builders. Architect of the OpenClaw AI Operating System.",
-        "knowsAbout": ["Artificial Intelligence", "RAG Pipeline Architecture", "LLM Orchestration", "Vibe Coding", "Reverse Prompting"]
+        "jobTitle": "RSI Algorithm Engineer",
+        "alumniOf": "Institute of Automation, Chinese Academy of Sciences (CASIA)"
       }
     </script>
 
-    <!-- Google Analytics -->
     {import.meta.env.PUBLIC_GA_ID && <GoogleAnalytics measurementId={import.meta.env.PUBLIC_GA_ID} />}
 
     <script is:inline>
-      // Prevent Flash of Unstyled Content
-      // Set the dark class based on local storage or system preference
-      if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      if (localStorage.getItem('color-theme') === 'dark') {
         document.documentElement.classList.add('dark');
-      } else {
+      } else if (localStorage.getItem('color-theme') === 'light') {
         document.documentElement.classList.remove('dark');
+      } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.classList.add('dark');
       }
     </script>
   </head>
-  <body class="bg-gray-50 dark:bg-primary text-gray-900 dark:text-gray-100 min-h-screen flex flex-col font-sans selection:bg-accent selection:text-white transition-colors duration-300">
-    <header class="fixed top-0 left-0 right-0 bg-white/80 dark:bg-primary/80 backdrop-blur-md border-b border-gray-200 dark:border-white/10 z-50 transition-colors duration-300">
-      <nav class="max-w-7xl mx-auto px-6 h-[70px] flex justify-between items-center">
-        <a href={getPath('/')} class="text-xl font-bold">
-          <span class="bg-gradient-to-br from-blue-500 to-violet-600 bg-clip-text text-transparent">阿东玩AI</span>
-        </a>
-        <div class="flex items-center gap-4">
-          <!-- Desktop Navigation -->
-          <ul class="hidden lg:flex gap-6 items-center">
-            <li><a href={getPath('/#daily-portals')} class="transition-colors duration-300 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white">每日情报与论文</a></li>
-            <li><a href={getPath('/#projects')} class="transition-colors duration-300 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white">开源项目</a></li>
-            <li><a href={getPath('/#operating-system')} class="transition-colors duration-300 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white">研究方向</a></li>
-            <li><a href={getPath('/#about')} class="transition-colors duration-300 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white">关于我</a></li>
-            <li>
-              <a href={getPath('/skills')} class={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 border flex items-center gap-1.5 ${Astro.url.pathname === '/skills' ? 'bg-blue-600 text-white border-blue-600 dark:bg-blue-500 dark:border-blue-500' : 'bg-blue-50 dark:bg-accent/10 text-accent hover:bg-blue-100 dark:hover:bg-accent/20 border-blue-200 dark:border-accent/20'}`}>
-                <span>⚡</span> adong-skills
-              </a>
-            </li>
-            <li>
-              <a href="https://adongwanai.github.io/AgentGuide/" target="_blank" rel="noopener" class="px-4 py-2 rounded-full text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 transition-all duration-300 flex items-center gap-1.5">
-                📘 AgentGuide ↗
-              </a>
-            </li>
+
+  <body class="bg-paper dark:bg-night text-ink dark:text-[#ECEAE3] min-h-screen flex flex-col font-sans antialiased selection:bg-ink selection:text-paper dark:selection:bg-[#ECEAE3] dark:selection:text-night transition-colors duration-200">
+    <header class="sticky top-0 z-40 bg-paper/92 dark:bg-night/92 backdrop-blur-md border-b border-rule dark:border-nightRule">
+      <nav class="max-w-[980px] mx-auto px-5 h-14 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <a href={getPath('/')} class="font-serif font-bold text-base tracking-tight text-ink dark:text-[#ECEAE3]">
+            阿东 · Adong
+          </a>
+          <span class="hidden sm:inline text-rule dark:text-nightRule">/</span>
+          <span class="hidden sm:inline font-mono text-[11px] text-subtle tracking-wide">
+            HARNESS &amp; RSI
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-5">
+          <ul class="hidden md:flex items-center gap-5 text-[13px] text-muted dark:text-gray-400">
+            <li><a href={getPath('/#ledgers')} class="hover:text-ink dark:hover:text-white transition-colors">每日站点</a></li>
+            <li><a href={getPath('/#research')} class="hover:text-ink dark:hover:text-white transition-colors">研究主线</a></li>
+            <li><a href={getPath('/#work')} class="hover:text-ink dark:hover:text-white transition-colors">开源索引</a></li>
+            <li><a href={getPath('/#tracks')} class="hover:text-ink dark:hover:text-white transition-colors">学习路线</a></li>
+            <li><a href={getPath('/skills')} class={`hover:text-ink dark:hover:text-white transition-colors ${Astro.url.pathname.startsWith('/skills') ? 'text-ink dark:text-white font-semibold underline underline-offset-4' : ''}`}>Skills</a></li>
+            <li><a href="https://adongwanai.github.io/AgentGuide/" target="_blank" rel="noopener" class="font-medium text-ink dark:text-[#ECEAE3] hover:text-accent dark:hover:text-accent-dark transition-colors">AgentGuide ↗</a></li>
           </ul>
+
           <div class="flex items-center gap-2">
-            <!-- Search Button -->
             <button
               onclick="document.dispatchEvent(new Event('open-search'))"
-              class="p-2 min-h-[44px] min-w-[44px] rounded-lg hover:bg-gray-100 dark:hover:bg-white/10 transition-colors duration-300 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-blue-500 dark:hover:text-blue-400"
-              aria-label="Search"
-              title="搜索 (Cmd/Ctrl + K)"
+              class="px-2 py-1 rounded border border-rule dark:border-nightRule text-xs font-mono text-subtle hover:text-ink dark:hover:text-white hover:border-ink/40 dark:hover:border-white/30 transition-colors cursor-pointer"
+              aria-label="搜索"
+              title="全站搜索 (⌘K)"
             >
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+              ⌘K
             </button>
             <ThemeToggle />
-            <!-- Mobile Menu Button -->
-            <button
-              id="mobile-menu-btn"
-              class="lg:hidden p-2 min-h-[44px] min-w-[44px] rounded-lg hover:bg-gray-100 dark:hover:bg-white/10 transition-colors duration-300"
-              aria-label="Toggle menu"
-            >
-              <svg id="menu-icon" class="w-6 h-6 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path class="menu-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                <path class="menu-close hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-              </svg>
-            </button>
           </div>
         </div>
       </nav>
-
-      <!-- Mobile Menu Overlay -->
-      <div
-        id="mobile-menu-overlay"
-        class="lg:hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-40 opacity-0 pointer-events-none transition-opacity duration-300"
-      ></div>
-
-      <!-- Mobile Menu Drawer -->
-      <div
-        id="mobile-menu"
-        class="lg:hidden fixed top-0 right-0 h-full w-72 max-w-[80vw] bg-white dark:bg-primary shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-out"
-      >
-        <div class="p-6">
-          <div class="flex justify-between items-center mb-8">
-            <span class="text-lg font-bold bg-gradient-to-br from-blue-500 to-violet-600 bg-clip-text text-transparent">菜单</span>
-            <button
-              id="mobile-menu-close"
-              class="p-2 min-h-[44px] min-w-[44px] rounded-lg hover:bg-gray-100 dark:hover:bg-white/10 transition-colors duration-300"
-              aria-label="Close menu"
-            >
-              <svg class="w-6 h-6 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-              </svg>
-            </button>
-          </div>
-
-          <nav class="flex flex-col gap-3">
-            <a href={getPath('/#daily-portals')} class="mobile-nav-link text-gray-700 dark:text-gray-300 hover:text-blue-500 py-3 px-4 rounded-lg hover:bg-gray-50 dark:hover:bg-white/5 font-medium">📡 每日情报与论文</a>
-            <a href={getPath('/#projects')} class="mobile-nav-link text-gray-700 dark:text-gray-300 hover:text-blue-500 py-3 px-4 rounded-lg hover:bg-gray-50 dark:hover:bg-white/5 font-medium">开源项目</a>
-            <a href={getPath('/#operating-system')} class="mobile-nav-link text-gray-700 dark:text-gray-300 hover:text-blue-500 py-3 px-4 rounded-lg hover:bg-gray-50 dark:hover:bg-white/5 font-medium">研究方向</a>
-            <a href={getPath('/#about')} class="mobile-nav-link text-gray-700 dark:text-gray-300 hover:text-blue-500 py-3 px-4 rounded-lg hover:bg-gray-50 dark:hover:bg-white/5 font-medium">关于我</a>
-            <a href={getPath('/skills')} class="mobile-nav-link py-3 px-4 rounded-lg font-semibold text-accent bg-blue-50 dark:bg-accent/10">⚡ adong-skills 库</a>
-            <a href="https://adongwanai.github.io/AgentGuide/" target="_blank" rel="noopener" class="mobile-nav-link py-3 px-4 rounded-lg font-bold text-white bg-blue-600 text-center">📘 进入 AgentGuide ↗</a>
-          </nav>
-        </div>
-      </div>
     </header>
 
-    <!-- Reading Progress Bar -->
-    <div id="reading-progress" class="fixed top-[70px] left-0 h-1 bg-gradient-to-r from-blue-500 to-violet-500 z-50 transition-all duration-150 pointer-events-none" style="width: 0%"></div>
-
-    <main class="flex-1 pt-[70px]">
+    <main class="flex-1">
       <slot />
     </main>
 
-    <footer class="bg-gray-100 dark:bg-secondary border-t border-gray-200 dark:border-white/10 py-8 mt-auto transition-colors duration-300">
-      <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
-        <p class="text-gray-500 text-sm">&copy; {new Date().getFullYear()} 阿东玩AI (Adong) · Router Harness &amp; Harness RSI</p>
-        <div class="flex flex-wrap gap-5">
-          <a href="https://adongwanai.github.io/AgentGuide/" target="_blank" rel="noopener" class="text-gray-500 dark:text-gray-400 hover:text-accent transition-colors text-sm">AgentGuide</a>
-          <a href="https://adongwanai.github.io/adong-ai-daily/" target="_blank" rel="noopener" class="text-gray-500 dark:text-gray-400 hover:text-accent transition-colors text-sm">AI 日报</a>
-          <a href="https://adongwanai.github.io/hf-daily-papers/" target="_blank" rel="noopener" class="text-gray-500 dark:text-gray-400 hover:text-accent transition-colors text-sm">HF 论文站</a>
-          <a href="https://adongwanai.github.io/follow-rsi/" target="_blank" rel="noopener" class="text-gray-500 dark:text-gray-400 hover:text-accent transition-colors text-sm">Follow RSI</a>
-          <a href="https://github.com/adongwanai" target="_blank" rel="noopener" class="text-gray-500 dark:text-gray-400 hover:text-accent transition-colors text-sm">GitHub</a>
-          <a href="https://www.xiaohongshu.com/user/profile/5f310fd50000000001009df5" target="_blank" rel="noopener" class="text-gray-500 dark:text-gray-400 hover:text-accent transition-colors text-sm">小红书</a>
+    <footer class="border-t border-rule dark:border-nightRule mt-16">
+      <div class="max-w-[980px] mx-auto px-5 py-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs text-subtle font-mono">
+        <div>
+          © {new Date().getFullYear()} ADONG (阿东玩AI) · BUILT WITH PLAIN HTML &amp; ASTRO
+        </div>
+        <div class="flex flex-wrap gap-4 font-sans text-muted dark:text-gray-400">
+          <a href="https://adongwanai.github.io/AgentGuide/" target="_blank" rel="noopener" class="hover:text-ink dark:hover:text-white">AgentGuide</a>
+          <a href="https://adongwanai.github.io/adong-ai-daily/" target="_blank" rel="noopener" class="hover:text-ink dark:hover:text-white">AI 日报</a>
+          <a href="https://adongwanai.github.io/hf-daily-papers/" target="_blank" rel="noopener" class="hover:text-ink dark:hover:text-white">HF 论文账本</a>
+          <a href="https://adongwanai.github.io/follow-rsi/" target="_blank" rel="noopener" class="hover:text-ink dark:hover:text-white">Follow RSI</a>
+          <a href={getPath('/skills')} class="hover:text-ink dark:hover:text-white">adong-skills</a>
+          <a href="https://github.com/adongwanai" target="_blank" rel="noopener" class="hover:text-ink dark:hover:text-white">GitHub ↗</a>
         </div>
       </div>
     </footer>
 
-    <!-- Back to Top Button -->
-    <button
-      id="back-to-top"
-      class="fixed bottom-8 right-8 w-12 h-12 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 z-50 flex items-center justify-center"
-      aria-label="回到顶部"
-    >
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
-      </svg>
-    </button>
-
-    <script>
-      // Reading Progress and Back to Top Header Logic
-      const progressContainer = document.getElementById('reading-progress');
-      const backToTopBtn = document.getElementById('back-to-top');
-
-      window.addEventListener('scroll', () => {
-        // Progress Bar
-        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
-        if (progressContainer) progressContainer.style.width = scrolled + '%';
-
-        // Back to Top Button
-        if (winScroll > 500) {
-          backToTopBtn?.classList.remove('opacity-0', 'pointer-events-none');
-          backToTopBtn?.classList.add('opacity-100', 'pointer-events-auto');
-        } else {
-          backToTopBtn?.classList.remove('opacity-100', 'pointer-events-auto');
-          backToTopBtn?.classList.add('opacity-0', 'pointer-events-none');
-        }
-      });
-
-      backToTopBtn?.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-
-      // Mobile menu functionality
-      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-      const mobileMenuClose = document.getElementById('mobile-menu-close');
-      const mobileMenu = document.getElementById('mobile-menu');
-      const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
-      const menuIcon = document.getElementById('menu-icon');
-      const menuOpenIcon = menuIcon?.querySelector('.menu-open');
-      const menuCloseIcon = menuIcon?.querySelector('.menu-close');
-
-      function openMenu() {
-        mobileMenu?.classList.remove('translate-x-full');
-        mobileMenuOverlay?.classList.remove('opacity-0', 'pointer-events-none');
-        mobileMenuOverlay?.classList.add('opacity-100', 'pointer-events-auto');
-        document.body.style.overflow = 'hidden';
-        menuOpenIcon?.classList.add('hidden');
-        menuCloseIcon?.classList.remove('hidden');
-      }
-
-      function closeMenu() {
-        mobileMenu?.classList.add('translate-x-full');
-        mobileMenuOverlay?.classList.remove('opacity-100', 'pointer-events-auto');
-        mobileMenuOverlay?.classList.add('opacity-0', 'pointer-events-none');
-        document.body.style.overflow = '';
-        menuOpenIcon?.classList.remove('hidden');
-        menuCloseIcon?.classList.add('hidden');
-      }
-
-      mobileMenuBtn?.addEventListener('click', openMenu);
-      mobileMenuClose?.addEventListener('click', closeMenu);
-      mobileMenuOverlay?.addEventListener('click', closeMenu);
-
-      // Close menu when clicking nav links
-      document.querySelectorAll('.mobile-nav-link').forEach(link => {
-        link.addEventListener('click', closeMenu);
-      });
-
-      // Close menu on escape key
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeMenu();
-      });
-    </script>
     <Search />
     <CopyButton />
   </body>
