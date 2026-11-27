@@ -1,41 +1,63 @@
 ---
-interface Props {
-  posts: any[];
-}
-
-const { posts } = Astro.props;
+const featuredEssays = [
+  {
+    tag1: "Harness RSI",
+    tag2: "深度长文",
+    title: "为什么 AI 还不会自我进化？从评测边界看 Harness 演化",
+    desc: "拆解当前自进化研究中最容易踩的基准泄漏、同预算失衡与过拟合陷阱，梳理真正能迁移到未见任务的 Propose–Test–Select 证据标准。",
+    url: "https://adongwanai.github.io/follow-rsi/articles/why-ai-self-improvement.html",
+    date: "Follow RSI 专题解读",
+    icon: "🔬"
+  },
+  {
+    tag1: "From Scratch",
+    tag2: "系统架构",
+    title: "从 0 手搓桌面级 Agent Harness：24 章核心机制拆解",
+    desc: "不依赖重型黑盒框架，用干净的 Python 代码逐步实现 Agent Loop、工具契约、上下文压缩、长期记忆、Sidecar 与沙盒权限审计。",
+    url: "https://github.com/adongwanai/learn-workbuddy",
+    date: "561+ GitHub Stars",
+    icon: "🛠️"
+  },
+  {
+    tag1: "Agent Skills",
+    tag2: "工程实践",
+    title: "拒绝空话与瞎编链接：我日常自用的 9 个实战 Skills",
+    desc: "分享如何用确定性采集去重脚本、短 ID 回填与反套话样本库约束大模型，覆盖多源 AI 日报、顶会审稿去 AI 味与 Agent 求职准备。",
+    url: "https://github.com/adongwanai/adong-skills",
+    date: "Claude / Codex / Antigravity",
+    icon: "⚡"
+  }
+];
 ---
   <section class="py-24">
     <div class="max-w-7xl mx-auto px-6">
-      <div class="mb-16 text-center">
-        <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-900 dark:text-white">最新文章</h2>
-        <p class="text-gray-600 dark:text-gray-400">Vibe Coding 实践心得与技术分享</p>
+      <div class="mb-14 text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-3 text-gray-900 dark:text-white">代表长文与实战手记</h2>
+        <p class="text-gray-600 dark:text-gray-400">围绕 Agent Harness、自进化评测与日常工具链的一手沉淀</p>
       </div>
-      
-      <div class="grid md:grid-cols-3 gap-6">
+
+      <div class="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
         {
-          posts.map((post) => (
-            <a href={`/blog/${post.slug}`} class="group block bg-white dark:bg-secondary border border-gray-200 dark:border-white/10 rounded-xl overflow-hidden hover:border-accent/50 transition-all">
-              <div class="aspect-video w-full bg-gray-100 dark:bg-white/5 relative overflow-hidden">
-                <div class="absolute inset-0 bg-blue-500/10 group-hover:bg-blue-500/0 transition-colors"></div>
-                 {post.data.heroImage && (
-                  <img src={post.data.heroImage} alt={post.data.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
-                 )}
-                 {!post.data.heroImage && (
-                  <div class="w-full h-full flex items-center justify-center text-4xl">📝</div>
-                 )}
+          featuredEssays.map((item) => (
+            <a href={item.url} target="_blank" rel="noopener noreferrer" class="group flex flex-col justify-between bg-white dark:bg-secondary border border-gray-200 dark:border-white/10 rounded-2xl p-6 hover:border-blue-500/50 hover:shadow-lg transition-all">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-3xl">{item.icon}</span>
+                  <div class="flex gap-1.5">
+                    <span class="text-xs font-mono text-accent bg-accent/10 px-2.5 py-0.5 rounded">{item.tag1}</span>
+                    <span class="text-xs font-mono text-gray-500 bg-gray-100 dark:bg-white/5 px-2.5 py-0.5 rounded">{item.tag2}</span>
+                  </div>
+                </div>
+                <h3 class="text-lg font-bold mb-2.5 text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug">
+                  {item.title}
+                </h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-5">
+                  {item.desc}
+                </p>
               </div>
-              <div class="p-6">
-                <div class="flex gap-2 mb-3">
-                  {post.data.tags.slice(0,2).map((tag: string) => (
-                    <span class="text-xs font-mono text-accent bg-accent/10 px-2 py-1 rounded">{tag}</span>
-                  ))}
-                </div>
-                <h3 class="text-xl font-bold mb-2 text-gray-900 dark:text-gray-100 group-hover:text-blue-500 transition-colors duration-300 line-clamp-2">{post.data.title}</h3>
-                <p class="text-gray-600 dark:text-gray-400 text-sm line-clamp-3 mb-4">{post.data.description}</p>
-                <div class="text-xs text-gray-600 dark:text-gray-400">
-                  {post.data.pubDate.toLocaleDateString('zh-CN')}
-                </div>
+              <div class="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-white/5 text-xs text-gray-500 font-mono">
+                <span>{item.date}</span>
+                <span class="text-blue-600 dark:text-blue-400 font-sans font-semibold group-hover:translate-x-1 transition-transform">阅读全文 →</span>
               </div>
             </a>
           ))

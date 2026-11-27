@@ -1,32 +1,70 @@
 ---
+const portals = [
+  {
+    badge: "每日 09:00 自动更新",
+    title: "阿东 AI 日报",
+    desc: "免登录直连 X 建设者推文、播客、GitHub Trending、HN 与 9 家中文源，并查集跨源去重 + 一线工程趋势判断。",
+    url: "https://adongwanai.github.io/adong-ai-daily/",
+    cta: "打开今日早报 →",
+    icon: "📰"
+  },
+  {
+    badge: "每日论文精读 + 跨期检索",
+    title: "HF 每日论文账本",
+    desc: "去套话提炼 Hugging Face 最新论文的痛点边界、核心机制与实验对比数字，支持月度日历与 RSS 订阅。",
+    url: "https://adongwanai.github.io/hf-daily-papers/",
+    cta: "进入论文账本 →",
+    icon: "📑"
+  },
+  {
+    badge: "人工审核证据库",
+    title: "Follow RSI 自进化追踪",
+    desc: "聚焦递归自我改进（RSI）与 Agent Harness 演化，逐篇核验留出集、同预算对照、跨模型迁移与开源代码。",
+    url: "https://adongwanai.github.io/follow-rsi/",
+    cta: "查看 RSI 证据库 →",
+    icon: "🔄"
+  },
+  {
+    badge: "12.3k+ Stars 开源知识库",
+    title: "AgentGuide 学习与求职主站",
+    desc: "覆盖 Agent 系统、上下文工程、高级 RAG、Agentic RL、Vibe Research 科研指南与 12,960 道面试题库。",
+    url: "https://adongwanai.github.io/AgentGuide/",
+    cta: "进入 AgentGuide →",
+    icon: "🤖"
+  }
+];
 ---
-  <section class="py-24 bg-gray-100 dark:bg-white/5 relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-6 relative z-10">
-      <div class="text-center mb-16">
-        <h2 class="text-3xl md:text-4xl font-bold mb-4">我的 AI 工作流</h2>
+
+  <section id="daily-portals" class="py-20 bg-gray-100 dark:bg-white/5 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-3">正在持续运转的四座在线站点</h2>
         <p class="text-gray-600 dark:text-gray-400">
-          从灵感到部署，Human-in-the-loop 的最佳实践
-          <a href="https://github.com/adongwanai/agent-ready-template" target="_blank" rel="noopener noreferrer" class="text-violet-600 dark:text-violet-400 hover:text-violet-700 dark:hover:text-violet-300 hover:underline transition-colors ml-2">📦 Agent Ready Template</a>
+          每天看行业真动态、啃最新论文、查自进化实验证据、刷系统工程与面试题，按需直达
         </p>
       </div>
-      
-      <div class="flex flex-col md:flex-row justify-between items-stretch gap-4 relative">
-        <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-gradient-to-r from-transparent via-blue-500/20 to-transparent -translate-y-1/2 z-0"></div>
-        
-        {[
-          { step: "01", title: "Ideation", tool: "Reasoning Models", desc: "从模糊想法到清晰规格", icon: "💡" },
-          { step: "02", title: "Frontend", tool: "Gemini 2 Pro", desc: "像素级 UI 生成与实现", icon: "🎨" },
-          { step: "03", title: "Backend", tool: "Claude Code", desc: "MCP & Agent Skills 核心逻辑", icon: "⚡" },
-          { step: "04", title: "Debug", tool: "Codex", desc: "智能代码审查与修复", icon: "🔧" },
-          { step: "05", title: "Online", tool: "CI/CD", desc: "全流程自动化部署闭环", icon: "🚀" }
-        ].map((item) => (
-          <div class="relative z-10 bg-white dark:bg-secondary border border-gray-200 dark:border-white/10 p-6 rounded-xl w-full md:flex-1 hover:-translate-y-2 transition-transform duration-300 min-w-0">
-            <div class="text-4xl mb-4">{item.icon}</div>
-            <div class="text-xs font-mono text-accent mb-2">STEP {item.step}</div>
-            <h3 class="text-lg font-bold mb-1">{item.title}</h3>
-            <div class="text-xs text-blue-600 dark:text-blue-400 mb-3 font-mono">{item.tool}</div>
-            <p class="text-sm text-gray-600 dark:text-gray-400 line-clamp-2">{item.desc}</p>
-          </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-6xl mx-auto">
+        {portals.map((item) => (
+          <a href={item.url} target="_blank" rel="noopener noreferrer" class="group bg-white dark:bg-[#1a1c23] border border-gray-200 dark:border-white/10 p-6 rounded-2xl hover:border-blue-500/50 hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-3">
+                <span class="text-3xl">{item.icon}</span>
+                <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-500/20">
+                  {item.badge}
+                </span>
+              </div>
+              <h3 class="text-xl font-bold mb-2 text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                {item.title}
+              </h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-5">
+                {item.desc}
+              </p>
+            </div>
+            <div class="text-sm font-semibold text-blue-600 dark:text-blue-400 group-hover:translate-x-1 transition-transform inline-flex items-center">
+              {item.cta}
+            </div>
+          </a>
         ))}
       </div>
     </div>
