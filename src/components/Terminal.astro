@@ -15,7 +15,7 @@
 
     <div class="p-5 h-60 overflow-y-auto text-[13.5px]" id="terminal-output">
       <div class="mb-2 text-slate-300">
-        Welcome to Adong's Terminal · 输入 <span class="text-emerald-400 font-bold">'help'</span> 查看全部指令（试试 <span class="text-amber-300">'openclaw'</span>、<span class="text-sky-400">'daily'</span> 或 <span class="text-sky-400">'research'</span>）
+        Welcome to Adong's Terminal · 输入 <span class="text-emerald-400 font-bold">'help'</span> 查看全部指令（试试 <span class="text-indigo-300">'ipdesk'</span>、<span class="text-amber-300">'openclaw'</span> 或 <span class="text-sky-400">'daily'</span>）
       </div>
 
       <div class="output-history"></div>
@@ -41,8 +41,9 @@
   const terminalBody = document.getElementById('terminal-output');
 
   const commands: Record<string, string> = {
-    help: '可用指令: whoami, openclaw, research, daily, repos, skills, contact, clear',
+    help: '可用指令: whoami, ipdesk, openclaw, research, daily, repos, skills, contact, clear',
     whoami: '阿东 (Adong) — 中科院自动化所硕士，前百度高级研发 / 联想 Agent 架构师，现于 AI 四小龙从事 RSI 算法研发。',
+    ipdesk: '🖥️ 阿东 IP 工作台 (adong-media-desk) — 本地个人 IP 全流程创作台 (DeepSeek Harness 插件): https://github.com/adongwanai/adong-media-desk',
     openclaw: '🦞 OpenClaw 个人自治系统 | 龙虾养成日记 (飞书) | 龙虾赚钱日记: https://moneyclaw.me/',
     research: '核心方向: Router Harness (端边云混合自适应路由) + Harness RSI (基于执行轨迹与评测反馈的自进化)。',
     daily: '每日自动更新: 阿东 AI 日报 (adongwanai.github.io/adong-ai-daily) | HF 每日论文 (adongwanai.github.io/hf-daily-papers) | Follow RSI (adongwanai.github.io/follow-rsi)',
